@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2549c9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>me enROLÊi — encontre seu próximo passeio</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="marca" href="#inicio" aria-label="me enROLÊi, voltar ao início"><span class="marca-icone" aria-hidden="true">✳</span>me en<span class="marca-destaque">ROLÊ</span>i</a>
+      <a class="toplink" href="#ideias">Explorar ideias <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="titulo">
+        <div class="hero-copy">
+          <p class="local">Ideias perto de você</p>
+          <h1 id="titulo">Seu próximo <span>rolê</span> começa aqui.</h1>
+          <p class="hero-texto">Escolha sua cidade, monte a lista e deixe a sorte decidir o programa.</p>
+          <a class="hero-link" href="#ideias">Montar meu sorteio <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-foto">
+          <img id="hero-imagem" src="imagens/estoril.jpg" alt="Paisagem do Parque Natural Estoril em São Bernardo do Campo">
+          <div class="foto-etiqueta">Uma cidade, mil planos <span>✳</span></div>
+        </div>
+      </section>
+
+      <section id="ideias" class="conteudo" aria-labelledby="titulo-ideias">
+        <div class="intro">
+          <div>
+            <label class="cidade-label" for="cidade">Sua cidade</label><select id="cidade" aria-label="Escolha a cidade"></select><p class="cidade-ajuda">As sugestões e o ranking mudam com a cidade.</p><p class="secao-numero">01 / Escolha</p>
+            <h2 id="titulo-ideias">O que combina com hoje?</h2>
+            <p>Marque as ideias que você toparia. O sorteio considera só as selecionadas e visíveis no filtro.</p>
+          </div>
+          <div class="contador"><strong id="contador">0</strong><span>ideias no sorteio</span></div>
+        </div>
+        <div class="filtros" aria-label="Filtrar ideias">
+          <button type="button" class="filtro ativo" data-filtro="Todas" aria-pressed="true">Todas</button>
+          <button type="button" class="filtro" data-filtro="Ao ar livre" aria-pressed="false">Ao ar livre</button>
+          <button type="button" class="filtro" data-filtro="Cultura" aria-pressed="false">Cultura</button>
+          <button type="button" class="filtro" data-filtro="Comer & jogar" aria-pressed="false">Comer & jogar</button>
+          <button type="button" class="filtro" data-filtro="Minhas ideias" aria-pressed="false">Minhas ideias</button>
+        </div>
+        <fieldset class="limite">
+          <legend>Quanto posso gastar?</legend>
+          <div class="limite-grid">
+            <label for="limite-valor">Limite em reais <input id="limite-valor" type="number" min="0" step="0.01" placeholder="Sem limite"></label>
+            <label for="limite-tipo">Comparar como <select id="limite-tipo"><option value="pessoa">Por pessoa</option><option value="grupo">Grupo inteiro</option></select></label>
+            <label for="limite-pessoas">Pessoas no grupo <input id="limite-pessoas" type="number" min="1" max="1000" step="1" value="2"></label>
+          </div>
+          <p id="limite-resumo">Sem limite de gasto. Valores desconhecidos continuam disponíveis.</p>
+          <p class="estimativa">O filtro usa o maior ingresso ou acesso publicado, mais custos que você preencher. Consumo e transporte não pesquisados ficam fora da comparação. Locais sem valor necessário confirmado só entram após você preencher um custo no planejamento.</p>
+        </fieldset>
+        <div id="grade" class="grade"></div>
+        <p id="vazio" class="vazio" hidden>Nenhuma ideia neste filtro. Escolha outra categoria ou adicione a sua.</p>
+      </section>
+
+      <section class="sorteio" aria-labelledby="titulo-sorteio">
+        <div class="sorteio-copy">
+          <p class="secao-numero">02 / Sorteie</p>
+          <h2 id="titulo-sorteio">Pronto para sair?</h2>
+          <p id="resumo">Selecione pelo menos uma ideia para começar.</p>
+          <button type="button" id="sortear" class="botao-sortear">Sortear meu rolê <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="resultado" id="resultado" aria-live="polite" aria-atomic="true">
+          <span class="resultado-simbolo" aria-hidden="true">✳</span>
+          <p id="resultado-chamada">A sorte está esperando.</p>
+          <h3 id="resultado-nome">Qual vai ser?</h3>
+          <p id="resultado-preco" class="resultado-preco"></p>
+          <a id="resultado-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver o lugar <span aria-hidden="true">↗</span></a><div id="participantes-area" hidden><p>Se vocês realmente foram, confirme a saída.</p><form id="participantes-form"><label for="apelidos">Apelidos dos participantes (separados por vírgula)</label><input id="apelidos" placeholder="Ex.: Ana, Bia"><label class="adesao"><input type="checkbox" id="adesao"> Incluir esses apelidos no ranking local</label></form><button type="button" id="confirmar">Confirmar que fomos</button></div>
+        </div>
+      </section>
+
+            <section class="planejamento" aria-labelledby="titulo-planejamento">
+        <div><p class="secao-numero">03 / Planeje</p><h2 id="titulo-planejamento">Quanto vamos gastar?</h2><p id="plano-nome">Sorteie um rolê ou escolha “Planejar custos” em um cartão.</p><div id="preco-referencia" class="preco-referencia" aria-live="polite">A referência pesquisada aparece aqui após escolher um rolê.</div><p class="estimativa">Use a referência pesquisada como ponto de partida e ajuste para seu grupo. Não há consulta de preços ao vivo.</p></div>
+        <div class="calculadora">
+          <label for="pessoas">Quantas pessoas vão?</label><input type="number" id="pessoas" min="1" max="1000" step="1" value="2">
+          <div class="custo-grid">
+            <div><label for="ingresso">Ingresso por pessoa (R$)</label><input class="custo" type="number" id="ingresso" min="0" step="0.01" placeholder="Desconhecido"></div>
+            <div><label for="comida">Comida por pessoa (R$)</label><input class="custo" type="number" id="comida" min="0" step="0.01" placeholder="Opcional"></div>
+            <div><label for="transporte">Transporte por pessoa (R$)</label><input class="custo" type="number" id="transporte" min="0" step="0.01" placeholder="Opcional"></div>
+            <div><label for="extras">Extras do grupo (R$)</label><input class="custo" type="number" id="extras" min="0" step="0.01" placeholder="Opcional"></div>
+          </div>
+          <div class="totais"><p>Grupo <strong id="total-grupo">—</strong></p><p>Por pessoa <strong id="total-pessoa">—</strong></p></div>
+          <p id="custo-aviso" class="estimativa">Escolha um lugar para começar. Confira preços antes de sair.</p>
+        </div>
+      </section>
+      <section class="ranking" aria-labelledby="titulo-ranking">
+        <div><p class="secao-numero">04 / Confirmados</p><h2 id="titulo-ranking">Rolês que saíram do papel</h2><p>Ranking local desta cidade. O sorteio sozinho não conta como visita.</p></div>
+        <div class="ranking-conteudo"><div><h3>Lugares mais escolhidos</h3><ol id="ranking-lugares"></ol></div><div><h3>Quem mais saiu</h3><ol id="ranking-pessoas"></ol></div></div>
+        <p class="estimativa">Os registros ficam apenas neste navegador. Um ranking entre dispositivos exige servidor e autenticação.</p>
+      </section>
+      <section class="personalizar" aria-labelledby="titulo-pessoal">
+        <div>
+          <p class="secao-numero">05 / Seu toque</p>
+          <h2 id="titulo-pessoal">Tem outro plano?</h2>
+          <p>Adicione uma ideia sua. Ela fica salva neste navegador.</p>
+        </div>
+        <div class="personalizar-acoes">
+          <form id="form"><label for="novo">Nome do rolê</label><div class="form-linha"><input id="novo" maxlength="80" required placeholder="Ex.: Karaokê com amigos"><button type="submit">Adicionar</button></div></form>
+          <button type="button" id="restaurar" class="restaurar">Restaurar sugestões iniciais</button>
+          <p id="aviso" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <footer><span class="marca">me en<span class="marca-destaque">ROLÊ</span>i</span><p>Ideias para sair da indecisão. Confira os detalhes nos sites dos lugares antes de ir.</p><a href="CREDITOS.md">Fotos e fontes</a></footer>
+  </div>
+  <script src="dados.js"></script><script src="precos.js"></script><script src="app.js"></script>
+</body>
+</html>
+
+
+
+
