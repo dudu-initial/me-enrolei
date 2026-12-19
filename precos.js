@@ -18,6 +18,15 @@ const PRECOS = {
   "rio-amanha": {min:40,max:40,escopo:"Inteira",nota:"Meia R$ 20; algumas gratuidades exigem comprovação.",fonte:"https://museudoamanha.org.br/visite/horarios-e-ingressos/",referencia:"19/12/2026"},
   "curitiba-jardim": {min:0,max:0,escopo:"Acesso",nota:"Acesso gratuito informado pela Prefeitura de Curitiba.",fonte:"https://www.curitiba.pr.gov.br/conteudo/jardim-botanico-municipal-de-curitiba/287",referencia:"19/12/2026"}
 };
+// Novos lugares: a fonte confirma o local, mas não pressupõe valor zero.
+for(const item of NOVAS_SUGESTOES){
+  PRECOS[item.id]={min:null,max:null,escopo:item.categoria==="Comer & jogar"?"Consumo":"Ingresso ou acesso",nota:"Valor atual não confirmado nesta pesquisa. Consulte o lugar antes de sair.",fonte:item.fonte,referencia:PRECO_CONSULTA};
+}
+for(const item of SUGESTOES){
+  PRECOS[item.id] ||= {min:null,max:null,escopo:"Ingresso ou acesso",nota:"Valor atual não confirmado nesta pesquisa. Consulte o lugar antes de sair.",fonte:item.fonte,referencia:PRECO_CONSULTA};
+}
+PRECOS["sp-masp"]={min:85,max:85,escopo:"Inteira",nota:"Terça gratuita e sexta após 18h, com agendamento; meia e outras gratuidades dependem de condições.",fonte:"https://www.masp.org.br/visite",referencia:PRECO_CONSULTA};
+PRECOS["rio-lage"]={min:0,max:0,escopo:"Entrada no parque",nota:"Entrada gratuita informada pela Riotur; consumo e atividades à parte.",fonte:"https://www.riotur.rio/o-que-fazer/parque-lage-corcovado",referencia:PRECO_CONSULTA};
 const ID_CANONICO = {"sbc-trilha":"sbc-estoril","sp-cafe":"sp-belas","sp-jogos":"sp-villa"};
 const ALIASES = {
   sbc: {"caminhada no estoril":"sbc-estoril","parque estoril":"sbc-estoril","parque natural municipal estoril":"sbc-estoril"},

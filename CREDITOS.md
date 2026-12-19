@@ -1,5 +1,7 @@
 # Fotos e fontes
 
+As fontes de existência e preço dos 65 lugares estão em [FONTES-CATALOGO.md](FONTES-CATALOGO.md). Nenhum vídeo de terceiros foi baixado ou republicado. Os cartões novos sem foto usam um símbolo gráfico em CSS.
+
 As fotos estão na pasta `imagens` para a página funcionar sem internet. Os créditos abaixo se referem às fotografias. O projeto não reivindica autoria delas. As imagens são exibidas com recorte de enquadramento pelo CSS, sem edição do arquivo.
 
 | Arquivo | Local retratado | Autor | Licença | Origem |

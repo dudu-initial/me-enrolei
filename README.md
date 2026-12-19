@@ -17,7 +17,9 @@ O app guarda **referências pesquisadas em 19/12/2026**, sem consulta ao vivo. V
 
 ## Cidades e dados
 
-Há 13 cidades cadastradas. São Bernardo do Campo tem quatro lugares iniciais, Santo André tem dois, São Paulo tem seis. São Caetano do Sul, Diadema, Rio de Janeiro, Belo Horizonte, Curitiba, Porto Alegre, Brasília, Salvador, Recife e Fortaleza têm um lugar inicial cada. Atividades no mesmo lugar foram reunidas: por exemplo, caminhada no Estoril faz parte do Parque Natural Estoril. As sugestões ficam em `dados.js`; preços, aliases e IDs canônicos ficam em `precos.js`. As fotos ficam em `imagens/`. Consulte `CREDITOS.md` para licenças, fontes oficiais e preços.
+Há **65 lugares em 13 cidades**: São Bernardo do Campo (7), Santo André (5), São Caetano do Sul (3), Diadema (2), São Paulo (12), Rio de Janeiro (5), Belo Horizonte (5), Curitiba (5), Porto Alegre (4), Brasília (4), Salvador (5), Recife (4) e Fortaleza (4). As fontes de cada lugar estão nos cartões e em [`FONTES-CATALOGO.md`](FONTES-CATALOGO.md). TikTok bloqueou a consulta automatizada e o Instagram exigiu login; não usamos vídeos como fonte confirmada nem republicamos conteúdo deles. Confira horários e funcionamento nos links antes de sair.
+
+Atividades no mesmo lugar foram reunidas: por exemplo, caminhada no Estoril faz parte do Parque Natural Estoril, e o Borboletário faz parte do Jardim Botânico de Diadema. As sugestões ficam em `dados.js` e `dados-expandidos.js`; preços, aliases e IDs canônicos ficam em `precos.js`. As fotos ficam em `imagens/`. Consulte `CREDITOS.md` para autores e licenças. Os novos cartões sem foto usam um símbolo gráfico.
 
 `app.js` cuida dos filtros, sorteio, orçamento, confirmação e ranking. As escolhas, orçamentos e confirmações ficam em `localStorage` neste navegador. O ranking é demonstrativo e não é compartilhado com outras pessoas ou aparelhos. Um ranking público exigiria servidor, autenticação e proteção contra registros falsos. Apagar os dados do navegador também apaga o ranking local.
 
@@ -30,6 +32,7 @@ A página adapta o layout para telas estreitas. Há manifesto e service worker p
 - `index.html` organiza a interface.
 - `estilo.css` define aparência e ajustes responsivos.
 - `dados.js` contém cidades e sugestões.
+- `dados-expandidos.js` acrescenta os lugares pesquisados em dezembro de 2026.
 - `precos.js` guarda referências de preço, datas, fontes e aliases. Atualize o valor somente depois de abrir a fonte oficial; use `null` se não conseguir confirmar o preço atual. Ao alterar dados em uma instalação PWA, aumente a versão `CACHE` em `sw.js` para renovar o conteúdo offline.
 - `app.js` contém a lógica.
 - `sw.js` e `manifest.webmanifest` permitem instalação e cache quando hospedado em origem segura.

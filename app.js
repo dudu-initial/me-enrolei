@@ -39,6 +39,10 @@ function idPorNome(cidade,nome){
   return alias?.[1] || SUGESTOES.find(x=>x.cidade===cidade && normalizarNome(x.nome)===chaveNome)?.id;
 }
 estado.personalizadas=estado.personalizadas.filter(x=>!idPorNome(x.cidade,x.nome));
+if(!estado.catalogoExpandido){
+  estado.selecionadas=[...new Set([...estado.selecionadas,...NOVAS_SUGESTOES.map(x=>x.id)])];
+  estado.catalogoExpandido=true;
+}
 const grade=$("#grade");
 let filtro="Todas";
 let plano=null;
@@ -53,7 +57,7 @@ function custoConhecido(item,pessoas=1){
   const salvo=estado.orcamentos[item.id]||{};
   const referencia=PRECOS[item.id];
   const digitado=(campo)=>salvo[campo]!==undefined && salvo[campo]!=="" ? Number(salvo[campo]) : null;
-  const refeicao=item.id==="sbc-gaia";
+  const refeicao=item.categoria==="Comer & jogar";
   let base=refeicao?digitado("comida"):digitado("ingresso");
   if(base===null && !refeicao)base=referencia?.max ?? null;
   if(base===null || !Number.isFinite(base) || base<0)return null;
@@ -84,7 +88,7 @@ function definirPlano(item) {
   const titulo=elemento("strong","",textoReferencia(item));
   const detalhe=elemento("p","",(referencia?.escopo||"Custo")+". "+(referencia?.nota||"Sem preço publicado nesta seleção.")+" Consulta: "+PRECO_CONSULTA+". Referência: "+(referencia?.referencia||"não disponível")+".");
   caixa.append(titulo,detalhe);
-  if(referencia?.fonte){const link=elemento("a","","Ver fonte do valor ↗");link.href=referencia.fonte;link.target="_blank";link.rel="noopener noreferrer";caixa.append(link);}
+  if(referencia?.fonte){const link=elemento("a","",referencia.max===null?"Consultar página do lugar ↗":"Ver fonte do valor ↗");link.href=referencia.fonte;link.target="_blank";link.rel="noopener noreferrer";caixa.append(link);}
   const salvo=estado.orcamentos[item.id] || {};
   for (const id of ["pessoas","ingresso","comida","transporte","extras"]) {
     $("#"+id).value = salvo[id] ?? (id==="pessoas" ? 2 : id==="ingresso" && referencia?.max!==null && referencia?.max!==undefined ? referencia.max : "");
@@ -100,7 +104,7 @@ function textoReferencia(item){
 function numero(id){const valor=Number($("#"+id).value);return Number.isFinite(valor)&&valor>=0?valor:0;}
 function atualizarOrcamento(guardar=true){
   const pessoas=Math.max(1,Math.min(1000,Math.floor(numero("pessoas"))||1));
-  const obrigatorio=plano?.id==="sbc-gaia"?"comida":"ingresso";
+  const obrigatorio=plano?.categoria==="Comer & jogar"?"comida":"ingresso";
   const base=plano?valorCampo(obrigatorio):null;
   if (guardar && plano) {
     estado.orcamentos[plano.id]=Object.fromEntries(["pessoas","ingresso","comida","transporte","extras"].map(id=>[id,$("#"+id).value]));
@@ -270,7 +274,7 @@ $("#restaurar").addEventListener("click",()=>{
   salvar();mostrarCidade();
 });
 for(const id of ["pessoas","ingresso","comida","transporte","extras"])$("#"+id).addEventListener("input",()=>{atualizarOrcamento();mostrar();});
-mostrarCidade();
+salvar();mostrarCidade();
 if("serviceWorker" in navigator && location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
 
 
