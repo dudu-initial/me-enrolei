@@ -1,5 +1,7 @@
 # me enROLÊi
 
+Abra no celular: [dudu-initial.github.io/me-enrolei](https://dudu-initial.github.io/me-enrolei/).
+
 Abra `index.html` com dois cliques no Windows ou no navegador do celular, caso copie a pasta para ele. O app é feito em HTML, CSS e JavaScript, sem dependências.
 
 ## Como usar
