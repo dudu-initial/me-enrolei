@@ -47,3 +47,17 @@ const NOVAS_SUGESTOES = [
   {id:"fortaleza-theatro",cidade:"fortaleza",nome:"Theatro José de Alencar",categoria:"Cultura",bairro:"Centro",descricao:"Arquitetura histórica, visitas e espetáculos.",fonte:"https://mapacultural.secult.ce.gov.br/espaco/317/"}
 ];
 SUGESTOES.push(...NOVAS_SUGESTOES);
+// Quando não há foto licenciada do próprio lugar, usamos uma vista real da cidade.
+// A legenda visível deixa claro o que a foto mostra.
+const FOTOS_DA_CIDADE={
+  sbc:["estoril.jpg","Parque Natural Estoril"],sa:["parque-central.jpg","Parque Central"],
+  scs:["chico-mendes.jpg","Espaço Verde Chico Mendes"],diadema:["diadema-nova.jpg","vista de Diadema"],
+  sp:["ibirapuera.jpg","Parque Ibirapuera"],rio:["museu-amanha.jpg","Museu do Amanhã"],
+  bh:["praca-liberdade.jpg","Praça da Liberdade"],curitiba:["jardim-curitiba.jpg","Jardim Botânico"],
+  poa:["farroupilha.jpg","Parque Farroupilha"],brasilia:["catedral-brasilia.jpg","Catedral Metropolitana"],
+  salvador:["pelourinho.jpg","Pelourinho"],recife:["marco-zero.jpg","Marco Zero"],
+  fortaleza:["dragao-mar.jpg","Centro Dragão do Mar"]
+};
+for(const item of SUGESTOES){
+  if(!item.imagem){[item.imagem,item.imagemIlustrativa]=FOTOS_DA_CIDADE[item.cidade];}
+}

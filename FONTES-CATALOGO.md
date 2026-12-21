@@ -4,7 +4,7 @@ Pesquisa pública consultada em 19/12/2026. Os links confirmam a existência dos
 
 Buscas por vídeos curtos no TikTok foram bloqueadas por robots.txt; páginas do Instagram exigiram login. Nenhum vídeo foi usado como fonte confirmada ou republicado. Os lugares abaixo foram conferidos em sites de turismo, órgãos públicos ou estabelecimentos.
 
-As fotos existentes são creditadas em [CREDITOS.md](CREDITOS.md). Os novos cartões sem foto usam apenas um símbolo gráfico criado com CSS.
+As fotos são creditadas em [CREDITOS.md](CREDITOS.md). Quando a foto não retrata o próprio lugar, o cartão a identifica como imagem ilustrativa da mesma cidade.
 
 ## São Bernardo do Campo (7)
 

@@ -75,7 +75,7 @@
         </div>
       </section>
 
-            <section class="planejamento" aria-labelledby="titulo-planejamento">
+      <section class="planejamento" id="planejamento" aria-labelledby="titulo-planejamento">
         <div><p class="secao-numero">03 / Planeje</p><h2 id="titulo-planejamento">Quanto vamos gastar?</h2><p id="plano-nome">Sorteie um rolê ou escolha “Planejar custos” em um cartão.</p><div id="preco-referencia" class="preco-referencia" aria-live="polite">A referência pesquisada aparece aqui após escolher um rolê.</div><p class="estimativa">Use a referência pesquisada como ponto de partida e ajuste para seu grupo. Não há consulta de preços ao vivo.</p></div>
         <div class="calculadora">
           <label for="pessoas">Quantas pessoas vão?</label><input type="number" id="pessoas" min="1" max="1000" step="1" value="2">
@@ -89,14 +89,26 @@
           <p id="custo-aviso" class="estimativa">Escolha um lugar para começar. Confira preços antes de sair.</p>
         </div>
       </section>
+      <section class="grupos" id="grupos" aria-labelledby="titulo-grupos">
+        <p class="secao-numero">04 / Grupo</p><h2 id="titulo-grupos">Decidam juntos</h2>
+        <p>Crie um grupo, compartilhe um convite e sorteie quando pelo menos metade dos participantes da rodada votar. O resultado e o orçamento ficam visíveis para o grupo.</p>
+        <p id="grupo-status" role="status">Verificando disponibilidade dos grupos…</p>
+        <div id="grupo-app" hidden>
+          <div id="grupo-login"><label for="grupo-email">Seu e-mail</label><input id="grupo-email" type="email" autocomplete="email" placeholder="voce@exemplo.com"><button id="grupo-enviar" type="button">Enviar PIN</button><label for="grupo-pin">PIN recebido por e-mail</label><input id="grupo-pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Código do e-mail"><button id="grupo-entrar" type="button">Entrar</button><p class="estimativa">O PIN é enviado pelo serviço de autenticação. O app não envia convites por e-mail.</p></div>
+          <div id="grupo-painel" hidden><p id="grupo-usuario"></p><button id="grupo-sair" type="button">Sair</button>
+            <div class="grupo-grid"><div><h3>Seu grupo</h3><label for="grupo-nome">Nome do novo grupo</label><input id="grupo-nome" maxlength="80" placeholder="Turma do sábado"><button id="grupo-criar" type="button">Criar grupo</button><label for="grupo-seletor">Grupo atual</label><select id="grupo-seletor"></select><p id="grupo-membros"></p><label for="grupo-convidado">Convidar e-mail</label><input id="grupo-convidado" type="email" placeholder="amigo@exemplo.com"><button id="grupo-convidar" type="button">Gerar convite</button><p id="grupo-convite"></p></div>
+            <div><h3>Rodada coletiva</h3><p>Usa as opções selecionadas da cidade atual. Os participantes desta rodada ficam definidos ao começar.</p><button id="grupo-iniciar" type="button">Começar rodada</button><div id="grupo-rodada"></div><button id="grupo-votar" type="button" hidden>Quero sortear</button><button id="grupo-orcamento" type="button" hidden>Compartilhar orçamento atual</button><p id="grupo-partilha"></p></div></div>
+          </div>
+        </div>
+      </section>
       <section class="ranking" aria-labelledby="titulo-ranking">
-        <div><p class="secao-numero">04 / Confirmados</p><h2 id="titulo-ranking">Rolês que saíram do papel</h2><p>Ranking local desta cidade. O sorteio sozinho não conta como visita.</p></div>
+        <div><p class="secao-numero">05 / Confirmados</p><h2 id="titulo-ranking">Rolês que saíram do papel</h2><p>Ranking local desta cidade. O sorteio sozinho não conta como visita.</p></div>
         <div class="ranking-conteudo"><div><h3>Lugares mais escolhidos</h3><ol id="ranking-lugares"></ol></div><div><h3>Quem mais saiu</h3><ol id="ranking-pessoas"></ol></div></div>
         <p class="estimativa">Os registros ficam apenas neste navegador. Um ranking entre dispositivos exige servidor e autenticação.</p>
       </section>
       <section class="personalizar" aria-labelledby="titulo-pessoal">
         <div>
-          <p class="secao-numero">05 / Seu toque</p>
+          <p class="secao-numero">06 / Seu toque</p>
           <h2 id="titulo-pessoal">Tem outro plano?</h2>
           <p>Adicione uma ideia sua. Ela fica salva neste navegador.</p>
         </div>
@@ -109,10 +121,6 @@
     </main>
     <footer><span class="marca">me en<span class="marca-destaque">ROLÊ</span>i</span><p>Ideias para sair da indecisão. Confira os detalhes nos sites dos lugares antes de ir.</p><a href="CREDITOS.md">Fotos e fontes</a></footer>
   </div>
-  <script src="dados.js"></script><script src="dados-expandidos.js"></script><script src="precos.js"></script><script src="app.js"></script>
+  <script src="dados.js"></script><script src="dados-expandidos.js"></script><script src="precos.js"></script><script src="app.js"></script><script src="backend-config.js"></script><script src="grupos.js"></script>
 </body>
 </html>
-
-
-
-

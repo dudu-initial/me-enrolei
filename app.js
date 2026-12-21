@@ -71,6 +71,8 @@ function visiveis(){
   return todos().filter(x=>(filtro==="Todas"||x.categoria===filtro) && (teto===null || (custoConhecido(x,pessoas)!==null && custoConhecido(x,pessoas)*($("#limite-tipo").value==="grupo"?pessoas:1)<=teto+0.00001)));
 }
 function ativos(){return visiveis().filter(x=>estado.selecionadas.includes(x.id));}
+window.roleSnapshot=()=>({cidade:estado.cidade,opcoes:ativos().filter(x=>SUGESTOES.some(y=>y.id===x.id)).map(x=>x.id)});
+window.roleMostrarPlano=id=>{const item=SUGESTOES.find(x=>x.id===id);if(!item)return;estado.cidade=item.cidade;mostrarCidade();definirPlano(item);};
 function limparSorteio(){
   sorteado=null;
   $("#resultado-chamada").textContent="A sorte está esperando.";
@@ -132,9 +134,10 @@ function criarCard(item) {
   if(item.imagem){
     const img=elemento("img");
     img.src="imagens/"+item.imagem;
-    img.alt="Foto de "+item.nome+" em "+CIDADES.find(c=>c.id===item.cidade).nome;
+    img.alt=item.imagemIlustrativa?"Imagem ilustrativa: "+item.imagemIlustrativa:"Foto de "+item.nome+" em "+CIDADES.find(c=>c.id===item.cidade).nome;
     img.loading="lazy";
     card.append(img);
+    if(item.imagemIlustrativa)card.append(elemento("span","card-foto-nota","Imagem ilustrativa · "+item.imagemIlustrativa));
   } else card.append(elemento("div","card-sem-foto","✳"));
   const corpo=elemento("div","card-corpo");
   const meta=elemento("div","card-meta");
@@ -204,7 +207,7 @@ function mostrarCidade(){
   $("#cidade").value=estado.cidade;
   const imagemLocal=SUGESTOES.find(x=>x.cidade===estado.cidade && x.imagem);
   $("#hero-imagem").hidden=!imagemLocal;
-  if(imagemLocal){$("#hero-imagem").src="imagens/"+imagemLocal.imagem;$("#hero-imagem").alt="Foto de "+imagemLocal.nome+" em "+CIDADES.find(c=>c.id===estado.cidade).nome;}
+  if(imagemLocal){$("#hero-imagem").src="imagens/"+imagemLocal.imagem;$("#hero-imagem").alt=imagemLocal.imagemIlustrativa?"Imagem ilustrativa: "+imagemLocal.imagemIlustrativa:"Foto de "+imagemLocal.nome+" em "+CIDADES.find(c=>c.id===estado.cidade).nome;}
   filtro="Todas";
   document.querySelectorAll(".filtro").forEach(b=>{
     const on=b.dataset.filtro===filtro;b.classList.toggle("ativo",on);b.setAttribute("aria-pressed",String(on));

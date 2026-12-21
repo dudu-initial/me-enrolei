@@ -4,6 +4,12 @@ Abra no celular: [dudu-initial.github.io/me-enrolei](https://dudu-initial.github
 
 Abra `index.html` com dois cliques no Windows ou no navegador do celular, caso copie a pasta para ele. O app é feito em HTML, CSS e JavaScript, sem dependências.
 
+## Grupos compartilhados
+
+A interface de grupos e o código do banco estão prontos, mas **grupos ainda não estão ativos no site publicado**: falta conectar um projeto Supabase. Até lá, a página informa a indisponibilidade e o sorteio individual continua funcionando. Não há simulação local de votos de outras pessoas.
+
+Quando conectado, cada pessoa entra com um PIN por e-mail, o criador gera um link de convite para um e-mail específico e a pessoa compartilha esse link por conta própria. Uma rodada congela a lista de participantes; cada um vota uma vez. O sorteio acontece ao alcançar **teto(n/2)** votos e todos veem o mesmo resultado. Após o resultado, um participante pode compartilhar o orçamento editado. O banco valida acesso, opções e totais. Detalhes de ativação e testes em [`backend/ATIVACAO.md`](backend/ATIVACAO.md).
+
 ## Como usar
 
 1. Escolha sua cidade.
@@ -19,7 +25,7 @@ O app guarda **referências pesquisadas em 19/12/2026**, sem consulta ao vivo. V
 
 Há **65 lugares em 13 cidades**: São Bernardo do Campo (7), Santo André (5), São Caetano do Sul (3), Diadema (2), São Paulo (12), Rio de Janeiro (5), Belo Horizonte (5), Curitiba (5), Porto Alegre (4), Brasília (4), Salvador (5), Recife (4) e Fortaleza (4). As fontes de cada lugar estão nos cartões e em [`FONTES-CATALOGO.md`](FONTES-CATALOGO.md). TikTok bloqueou a consulta automatizada e o Instagram exigiu login; não usamos vídeos como fonte confirmada nem republicamos conteúdo deles. Confira horários e funcionamento nos links antes de sair.
 
-Atividades no mesmo lugar foram reunidas: por exemplo, caminhada no Estoril faz parte do Parque Natural Estoril, e o Borboletário faz parte do Jardim Botânico de Diadema. As sugestões ficam em `dados.js` e `dados-expandidos.js`; preços, aliases e IDs canônicos ficam em `precos.js`. As fotos ficam em `imagens/`. Consulte `CREDITOS.md` para autores e licenças. Os novos cartões sem foto usam um símbolo gráfico.
+Atividades no mesmo lugar foram reunidas: por exemplo, caminhada no Estoril faz parte do Parque Natural Estoril, e o Borboletário faz parte do Jardim Botânico de Diadema. As sugestões ficam em `dados.js` e `dados-expandidos.js`; preços, aliases e IDs canônicos ficam em `precos.js`. As fotos ficam em `imagens/`. Cada cartão sem foto própria usa uma imagem real da mesma cidade, identificada como ilustrativa. Consulte `CREDITOS.md` para autores e licenças.
 
 `app.js` cuida dos filtros, sorteio, orçamento, confirmação e ranking. As escolhas, orçamentos e confirmações ficam em `localStorage` neste navegador. O ranking é demonstrativo e não é compartilhado com outras pessoas ou aparelhos. Um ranking público exigiria servidor, autenticação e proteção contra registros falsos. Apagar os dados do navegador também apaga o ranking local.
 
@@ -35,6 +41,7 @@ A página adapta o layout para telas estreitas. Há manifesto e service worker p
 - `dados-expandidos.js` acrescenta os lugares pesquisados em dezembro de 2026.
 - `precos.js` guarda referências de preço, datas, fontes e aliases. Atualize o valor somente depois de abrir a fonte oficial; use `null` se não conseguir confirmar o preço atual. Ao alterar dados em uma instalação PWA, aumente a versão `CACHE` em `sw.js` para renovar o conteúdo offline.
 - `app.js` contém a lógica.
+- `grupos.js` contém a interface de login e grupos; `backend/schema.sql` contém as regras de acesso e votação no servidor. Sem `backend-config.js` preenchido, a interface mostra o estado de ativação.
 - `sw.js` e `manifest.webmanifest` permitem instalação e cache quando hospedado em origem segura.
 - Na pasta local de trabalho, `versao-multicidades/`, `versao-anterior/` e `versao-inicial/` guardam cópias antigas. Elas não fazem parte do repositório público.
 
